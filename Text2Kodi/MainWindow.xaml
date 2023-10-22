@@ -1,0 +1,39 @@
+﻿<Window x:Class="Text2Kodi.MainWindow"
+        x:Name="mainText2Kodi"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Text2Kodi"
+        mc:Ignorable="d"
+                Background="#FF037C0F" ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
+        Title="Text2Kodi" Height="180" Width="430">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="45"/>
+        </Grid.RowDefinitions>
+        <Label Content="Send Text to Kodi" HorizontalAlignment="Left" Height="35" VerticalAlignment="Top" Width="296" Margin="18,10,0,0" Foreground="White" FontSize="20" Grid.Column="1"/>
+        <TextBox x:Name="txtSearchString" HorizontalAlignment="Left" Height="35"  Margin="10,60,0,0" TextWrapping="Wrap" VerticalAlignment="Top" 
+                 Width="313" FontSize="19" HorizontalContentAlignment="Center" MouseDoubleClick="txtSearchString_MouseDoubleClick"
+                 VerticalContentAlignment="Center" KeyDown="txtSendText_KeyDown" />
+        <Button Style="{StaticResource TransparentButton}" Click="btnSend_Click"  ToolTip="Send Text" Margin="0,55,20,0"
+                HorizontalAlignment="Right" VerticalAlignment="Top" Name="btnSend" Width="60" Height="45">
+
+            <StackPanel Orientation="Horizontal" >
+                <Image Source="/email-fast-outline (1).png" Width="45" Margin="0,0,0,0"/>
+            </StackPanel>
+        </Button>
+        <DockPanel LastChildFill="False" Grid.Row="1" >
+            <Button x:Name="btnSettings" DockPanel.Dock="Left" Style="{StaticResource TransparentButton}" Width="40" 
+                    Click="btnSettings_Click" >
+
+                <StackPanel Orientation="Horizontal" >
+                    <Image Source="/settings-outline.png" Width="25"/>
+                </StackPanel>
+            </Button>
+
+        </DockPanel>
+
+    </Grid>
+</Window>
